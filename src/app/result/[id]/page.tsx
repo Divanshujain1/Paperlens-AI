@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import {
   ArrowLeft, BookOpen, BrainCircuit, ExternalLink, Hash,
   Lightbulb, Sigma, GraduationCap, ArrowUpRight, Sparkles,
-  HelpCircle, Target, Cpu, MapPin, ChevronRight
+  HelpCircle, Target, Cpu, MapPin, ChevronRight, Printer, CheckCircle2, XCircle
 } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -112,6 +112,41 @@ const mockData = {
         "Study BERT (bidirectional Transformers for NLP), GPT (autoregressive Transformers for generation), and Vision Transformers (ViT) to see how the Transformer architecture was adapted for different domains.",
     },
   ],
+  quiz: [
+    {
+      question: "Why was the Transformer architecture proposed?",
+      options: [
+        "To improve CNNs for image classification",
+        "To replace recurrent operations with self-attention for faster parallel training",
+        "To reduce the number of parameters in NLP models",
+        "To process sequences one token at a time"
+      ],
+      correctIndex: 1,
+      explanation: "The Transformer relies entirely on an attention mechanism to draw global dependencies between input and output, dispensing with recurrence completely. This allows for significantly more parallelization."
+    },
+    {
+      question: "What does the softmax function do in the attention equation?",
+      options: [
+        "Stabilizes the gradients",
+        "Scales the dot product",
+        "Converts raw scores into probabilities that sum to 1",
+        "Creates positional embeddings"
+      ],
+      correctIndex: 2,
+      explanation: "Softmax normalizes the dot product of Q and K into attention weights (probabilities) that dictate how much 'attention' should be paid to each Value."
+    },
+    {
+      question: "Why is the dot product of Q and K scaled by √d_k?",
+      options: [
+        "To increase the learning rate",
+        "To prevent the dot product from growing too large, which would push softmax into regions with very small gradients",
+        "To compress the matrices into a smaller dimension",
+        "To add non-linearity to the attention mechanism"
+      ],
+      correctIndex: 1,
+      explanation: "Without scaling, large dimensions cause the dot products to grow large, pushing the softmax function into regions where it has extremely small gradients, slowing down learning."
+    }
+  ],
   relatedTopics: [
     { label: "Large Language Models", url: "https://arxiv.org/search/?query=large+language+models" },
     { label: "BERT Architecture", url: "https://arxiv.org/abs/1810.04805" },
@@ -145,7 +180,98 @@ const iconMap: Record<string, any> = {
 import { useState, useEffect, use, useRef } from "react";
 import { toPng } from "html-to-image";
 import { saveAs } from "file-saver";
-import { Share2, Download } from "lucide-react";
+import { Share2, Download, Printer } from "lucide-react";
+
+/* ──────────────────── Quiz Component ──────────────────── */
+function QuizSection({ quizData }: { quizData: any[] }) {
+  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [showResults, setShowResults] = useState(false);
+
+  const score = Object.keys(answers).reduce((acc, qIdx) => {
+    return acc + (answers[Number(qIdx)] === quizData[Number(qIdx)].correctIndex ? 1 : 0);
+  }, 0);
+
+  if (!quizData || quizData.length === 0) return null;
+
+  return (
+    <Card className="border border-zinc-800 shadow-xl bg-slate-900/50 backdrop-blur-sm overflow-hidden mb-8 group/card relative print:border-none print:shadow-none print:bg-transparent">
+      <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-violet-500 via-fuchsia-500 to-pink-500 print:hidden" />
+      <CardHeader className="pb-4">
+        <Badge className="w-fit mb-3 bg-violet-500/10 text-violet-400 border-violet-500/20 hover:bg-violet-500/20 print:border-none print:bg-transparent print:text-black print:text-lg print:p-0 print:mb-1">
+          <GraduationCap className="w-3.5 h-3.5 mr-1.5 print:hidden" /> Test Your Knowledge
+        </Badge>
+        <CardTitle className="text-2xl font-black text-white flex items-center print:text-black">
+          Concept Check Quiz
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-8">
+        {quizData.map((q, qIdx) => (
+          <div key={qIdx} className="space-y-4">
+            <h4 className="font-bold text-lg text-zinc-200 flex gap-3 print:text-black">
+              <span className="text-violet-400 print:text-black">{qIdx + 1}.</span> {q.question}
+            </h4>
+            <div className="grid gap-3">
+              {q.options.map((opt: string, optIdx: number) => {
+                const isSelected = answers[qIdx] === optIdx;
+                const isCorrect = optIdx === q.correctIndex;
+                const showStatus = showResults;
+                
+                let btnStyle = "border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800/80 text-zinc-300 print:border-zinc-300 print:text-black";
+                if (showStatus) {
+                  if (isCorrect) btnStyle = "border-emerald-500/50 bg-emerald-500/10 text-emerald-400 print:font-bold print:border-emerald-500";
+                  else if (isSelected) btnStyle = "border-rose-500/50 bg-rose-500/10 text-rose-400 print:line-through";
+                } else if (isSelected) {
+                  btnStyle = "border-violet-500 bg-violet-500/10 text-violet-400";
+                }
+
+                return (
+                  <Button
+                    key={optIdx}
+                    variant="outline"
+                    className={\`h-auto min-h-12 py-3 px-4 justify-start text-left whitespace-normal transition-all \${btnStyle}\`}
+                    onClick={() => !showResults && setAnswers(prev => ({ ...prev, [qIdx]: optIdx }))}
+                    disabled={showResults}
+                  >
+                    <span className="mr-3 font-mono opacity-50">{String.fromCharCode(65 + optIdx)}</span>
+                    <span className="flex-1">{opt}</span>
+                    {showStatus && isCorrect && <CheckCircle2 className="w-5 h-5 text-emerald-500 ml-2 shrink-0" />}
+                    {showStatus && isSelected && !isCorrect && <XCircle className="w-5 h-5 text-rose-500 ml-2 shrink-0" />}
+                  </Button>
+                );
+              })}
+            </div>
+            {showResults && (
+              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="p-4 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-200 text-sm print:text-black print:border-none print:bg-transparent">
+                <strong>Explanation:</strong> {q.explanation}
+              </motion.div>
+            )}
+          </div>
+        ))}
+        
+        <div className="pt-6 border-t border-zinc-800 print:hidden">
+          {!showResults ? (
+            <Button 
+              onClick={() => setShowResults(true)} 
+              disabled={Object.keys(answers).length !== quizData.length}
+              className="w-full bg-violet-600 hover:bg-violet-700 text-white font-bold"
+            >
+              Submit Answers
+            </Button>
+          ) : (
+            <div className="flex items-center justify-between">
+              <span className="text-xl font-bold text-white">
+                Score: <span className={score === quizData.length ? "text-emerald-400" : "text-amber-400"}>{score}/{quizData.length}</span>
+              </span>
+              <Button onClick={() => { setShowResults(false); setAnswers({}); }} variant="outline" className="border-zinc-700 text-zinc-300">
+                Retry Quiz
+              </Button>
+            </div>
+          )}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
 
 /* ──────────────────── Page ──────────────────── */
 export default function ResultPage({ params }: { params: Promise<{ id: string }> }) {
@@ -329,20 +455,25 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
               </h2>
               <p className="text-zinc-500 text-sm mt-1">Download and share your research journey.</p>
             </div>
-            <Button 
-              onClick={handleShareImage} 
-              disabled={isSharing}
-              className="bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold rounded-xl shadow-lg shadow-amber-500/10 group"
-            >
-              {isSharing ? (
-                <>Generating Image...</>
-              ) : (
-                <>
-                  <Share2 className="w-4 h-4 mr-2 group-hover:scale-110 transition-transform" />
-                  Share as Image
-                </>
-              )}
-            </Button>
+            <div className="flex gap-3 print:hidden">
+              <Button onClick={() => window.print()} variant="outline" className="border-zinc-700 text-zinc-300 hover:bg-zinc-800 font-bold rounded-xl">
+                <Printer className="w-4 h-4 mr-2" /> Export PDF
+              </Button>
+              <Button 
+                onClick={handleShareImage} 
+                disabled={isSharing}
+                className="bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold rounded-xl shadow-lg shadow-amber-500/10 group"
+              >
+                {isSharing ? (
+                  <>Generating Image...</>
+                ) : (
+                  <>
+                    <Share2 className="w-4 h-4 mr-2 group-hover:scale-110 transition-transform" />
+                    Share Image
+                  </>
+                )}
+              </Button>
+            </div>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="md:col-span-2">
@@ -560,7 +691,12 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
           </Card>
         </motion.div>
 
-        {/* ── F. Visual Learning Cards ── */}
+        {/* ── F. Interactive Quiz ── */}
+        <motion.div {...fadeUp} transition={{ delay: 0.22 }}>
+          {data.quiz && data.quiz.length > 0 && <QuizSection quizData={data.quiz} />}
+        </motion.div>
+
+        {/* ── G. Visual Learning Cards ── */}
         <motion.div {...fadeUp} transition={{ delay: 0.25 }}>
           <div className="space-y-6">
             <div className="flex items-center justify-between">

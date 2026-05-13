@@ -59,30 +59,14 @@ Return ONLY a JSON object with this exact structure:
       "color": "amber",
       "question": "What problem does this paper solve?",
       "answer": "Clear, concise answer."
-    },
+    }
+  ],
+  "quiz": [
     {
-      "icon": "Lightbulb",
-      "color": "orange",
-      "question": "What is the main idea?",
-      "answer": "Clear, concise answer."
-    },
-    {
-      "icon": "Cpu",
-      "color": "rose",
-      "question": "Why does the method work?",
-      "answer": "Clear, concise answer."
-    },
-    {
-      "icon": "MapPin",
-      "color": "emerald",
-      "question": "Where can this be applied?",
-      "answer": "Clear, concise answer."
-    },
-    {
-      "icon": "GraduationCap",
-      "color": "violet",
-      "question": "What should I learn next?",
-      "answer": "Clear, concise answer."
+      "question": "A multiple-choice question testing a core concept.",
+      "options": ["Option A", "Option B", "Option C", "Option D"],
+      "correctIndex": 0,
+      "explanation": "Why Option A is correct."
     }
   ],
   "relatedTopics": [
