@@ -1,0 +1,9 @@
+{
+  "build": {
+    "env": {
+      "CHECKPOINT_DISABLE": "1",
+      "PRISMA_TELEMETRY_DISABLED": "1",
+      "PRISMA_HIDE_UPDATE_MESSAGE": "1"
+    }
+  }
+}
