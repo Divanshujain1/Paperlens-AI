@@ -344,10 +344,11 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
           });
         }
         
-        // Ensure edges have styles
+        // Ensure edges have ids and styles
         if (rawData.mindMap && rawData.mindMap.edges) {
-          rawData.mindMap.edges = rawData.mindMap.edges.map((edge: any) => ({
+          rawData.mindMap.edges = rawData.mindMap.edges.map((edge: any, i: number) => ({
             ...edge,
+            id: edge.id || `e-${edge.source}-${edge.target}-${i}`,
             animated: true,
             style: { stroke: "#f59e0b" }
           }));
