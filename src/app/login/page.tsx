@@ -44,7 +44,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-zinc-950 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center p-6 bg-transparent relative overflow-hidden">
       {/* Premium Decorative background orbs */}
       <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-gradient-to-br from-amber-500/20 to-orange-500/10 rounded-full blur-[140px] pointer-events-none animate-pulse-slow" />
       <div className="absolute bottom-[-20%] left-[-10%] w-[600px] h-[600px] bg-gradient-to-tr from-rose-500/20 to-pink-500/10 rounded-full blur-[140px] pointer-events-none animate-pulse-slow" style={{ animationDelay: "2s" }} />
@@ -87,7 +87,7 @@ export default function LoginPage() {
                   placeholder="name@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="bg-zinc-950/50 border-zinc-800/80 text-white placeholder:text-zinc-600 focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500/50 h-12 rounded-xl transition-all"
+                  className="bg-slate-900/50 border-slate-800/80 text-white placeholder:text-slate-500 focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500/50 h-12 rounded-xl transition-all"
                   required
                 />
               </div>
@@ -100,7 +100,7 @@ export default function LoginPage() {
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="bg-zinc-950/50 border-zinc-800/80 text-white placeholder:text-zinc-600 focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500/50 h-12 rounded-xl transition-all"
+                  className="bg-slate-900/50 border-slate-800/80 text-white placeholder:text-slate-500 focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500/50 h-12 rounded-xl transition-all"
                   required
                 />
               </div>

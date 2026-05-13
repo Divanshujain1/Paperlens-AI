@@ -240,7 +240,7 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-zinc-950 relative overflow-hidden">
+      <div className="min-h-screen flex items-center justify-center bg-transparent relative overflow-hidden">
         <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[120px]" />
         <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-rose-500/10 rounded-full blur-[120px]" />
         <motion.div
@@ -284,7 +284,7 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
 
   if (error || !data) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-zinc-950 relative overflow-hidden">
+      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-transparent relative overflow-hidden">
         <div className="absolute top-[-20%] right-[-10%] w-[400px] h-[400px] bg-red-500/10 rounded-full blur-[100px]" />
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="z-10 max-w-md">
           <div className="w-20 h-20 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center mx-auto mb-6">
@@ -549,7 +549,7 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
                   nodes={data.mindMap.nodes}
                   edges={data.mindMap.edges}
                   fitView
-                  className="bg-zinc-950"
+                  className="bg-slate-900/80 backdrop-blur-sm"
                   proOptions={{ hideAttribution: true }}
                 >
                   <Background gap={20} size={1} color="#27272a" />

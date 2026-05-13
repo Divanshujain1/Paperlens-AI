@@ -31,7 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased scroll-smooth`}>
-      <body className="min-h-full flex flex-col font-sans bg-zinc-950 text-zinc-100">
+      <body className="min-h-full flex flex-col font-sans bg-[#0B1120] bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(245,158,11,0.15),rgba(255,255,255,0))] text-slate-100 selection:bg-amber-500/30">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
