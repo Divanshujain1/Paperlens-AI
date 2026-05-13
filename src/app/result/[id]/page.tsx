@@ -180,7 +180,7 @@ const iconMap: Record<string, any> = {
 import { useState, useEffect, use, useRef } from "react";
 import { toPng } from "html-to-image";
 import { saveAs } from "file-saver";
-import { Share2, Download, Printer } from "lucide-react";
+import { Share2, Download } from "lucide-react";
 
 /* ──────────────────── Quiz Component ──────────────────── */
 function QuizSection({ quizData }: { quizData: any[] }) {
@@ -228,7 +228,7 @@ function QuizSection({ quizData }: { quizData: any[] }) {
                   <Button
                     key={optIdx}
                     variant="outline"
-                    className={\`h-auto min-h-12 py-3 px-4 justify-start text-left whitespace-normal transition-all \${btnStyle}\`}
+                    className={`h-auto min-h-12 py-3 px-4 justify-start text-left whitespace-normal transition-all ${btnStyle}`}
                     onClick={() => !showResults && setAnswers(prev => ({ ...prev, [qIdx]: optIdx }))}
                     disabled={showResults}
                   >
