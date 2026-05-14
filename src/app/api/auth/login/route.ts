@@ -26,6 +26,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: true, user: { id: user.id, email: user.email, name: user.name } });
   } catch (error: any) {
     console.error("Login error:", error);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json({ error: "Internal server error", message: error?.message || String(error) }, { status: 500 });
   }
 }
